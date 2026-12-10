@@ -1,0 +1,502 @@
+//LC-1523 count odd number in an interval range
+
+class Solution {
+    public int countOdds(int low, int high) {
+        return(high +1)/2-low/2;
+    }
+}
+
+output:
+Input: low = 3, high = 7
+Output: 3
+Explanation: The odd numbers between 3 and 7 are [3,5,7].
+Example 2:
+
+Input: low = 8, high = 10
+Output: 1
+Explanation: The odd numbers between 8 and 10 are [9].
+ ---------------------------------------------------------------------------------------
+//amstrong number
+
+class Main {
+    public static void main(String[] args) {
+       for(int i =10;i<=10000;i++)
+           {
+               int temp=i,dig=0,sum=0;//Multiple declaration statement
+               for(int j = temp;j>0;j=j/10)//To calculate number of digits
+                   {dig++;}
+                       temp=i;
+               //amstrong number logic
+               for(int k =temp; k>0;k=k/10)
+                   {
+                       int digit=k%10;
+                       int pow=1;
+
+                       for(int m=1;m<=dig;m++)
+                           {pow=pow*digit;}
+                           sum=sum+pow;
+                   }
+               if(sum==i)
+                   System.out.println(i+" ");
+           }
+    }
+    }
+
+output:
+153 
+370 
+371 
+407 
+1634 
+8208 
+9474 
+--------------------------------------------------------------------------------------
+
+//phython codeto print unicode characters:
+//https://www.ssec.wisc.edu/~tomw/java/unicode.html#x0B80
+
+for i in range(2944,3072):
+  print(chr(i),end=' ')
+
+output:
+஀ ஁ ஂ ஃ ஄ அ ஆ இ ஈ உ ஊ ஋ ஌ ஍ எ ஏ ஐ ஑ ஒ ஓ ஔ க ஖ ஗ ஘ ங ச ஛ ஜ ஝ ஞ ட ஠ ஡ ஢ ண த ஥ ஦ ஧ ந ன ப ஫ ஬ ஭ ம ய ர ற ல ள ழ வ ஶ ஷ ஸ ஹ ஺ ஻ ஼ ஽
+ ா ி ீ ு ூ ௃ ௄ ௅ ெ ே ை ௉ ொ ோ ௌ ் ௎ ௏ ௐ ௑ ௒ ௓ ௔ ௕ ௖ ௗ ௘ ௙ ௚ ௛ ௜ ௝ ௞ ௟ ௠ ௡ ௢ ௣ ௤ ௥ ௦ ௧ ௨ ௩ ௪ ௫ ௬ ௭ ௮ ௯ ௰ ௱ ௲ ௳ ௴ ௵ ௶ ௷ ௸ ௹ ௺ ௻ ௼ ௽ ௾ ௿ 
+-------------------------------------------------------------------------------------------
+//emoji creation
+// https://unicode.org/emoji/charts/full-emoji-list.html#1f600
+//https://www.russellcottrell.com/greek/utilities/SurrogatePairCalculator.html
+
+import java.util.Scanner;
+class Main
+    {
+        public static void main(String[] args)
+        {
+            System.out.print("\uD83E\uDEE0");
+            System.out.print("\uD83D\uDC94");
+        }
+    }
+output:
+
+import java.util.Scanner;
+class Main
+    {
+        public static void main(String[] args)
+        {
+            System.out.print("\uD83E\uDEE0");
+            System.out.print("\uD83D\uDC94");
+        }
+    }
+OUTPUT:
+🫠💔
+-----------------------------------------------------------------------------------------------------
+
+// LC- 258 Add digits
+
+class Solution {
+    public int addDigits(int num) {
+        while(num>=10)
+        {
+            int sum=0;
+            while(num>0)
+            {
+                sum+=num%10;
+                num/=10;
+            }
+            num=sum;
+        }
+        return num;
+    }
+}
+output:
+Example 1:
+
+Input: num = 38
+Output: 2
+Explanation: The process is
+38 --> 3 + 8 --> 11
+11 --> 1 + 1 --> 2 
+Since 2 has only one digit, return it
+-------------------------------------------------------------------------------
+//LC-50 
+import java.util.Scanner;
+class Solution{
+    public double myPow(double x, int n){
+        long exp=n;
+        if(exp<0)
+        {
+            x=1/x;
+            exp=-exp;
+        }
+        double res =1;
+        while(exp>0)
+            {
+                if(exp%2==1)
+                {res=res*x;}
+                x*=x;
+                exp=exp/2;
+            }
+        return res;
+}
+}
+
+class Main
+{
+public static void main(String[] args)
+{
+Solution s=new Solution();
+double res=s.myPow(2.10000,3);
+System.out.println(res);
+  res=s.myPow(2.00000,-2);
+System.out.println(res);
+
+}
+}
+OUTPUT:
+9.261000000000001
+0.25
+--------------------------------------------------------------------------
+// PARAMETRIZED CONSTRUCTOR
+
+class Swap
+{
+void method(int a,int b) // Parameterized method
+{
+int temp=a;
+a=b;
+b=temp;
+}
+}
+class Main1
+{
+public static void main(String args[]) // Entry point
+{
+Swap s=new Swap();
+int a=10;
+int b=5;
+s.method(a,b);
+System.out.println("a is : " + a);
+System.out.println("b is : " + b);
+}
+}
+-------------------------------------------------------------------------------
+// NUMBER PATTERN
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[]) // Entry point
+{
+Scanner sc= new Scanner(System.in);
+System.out.print("Enter a number: ");
+int no=sc.nextInt();
+
+for(int i = 1;i<=no;i++)
+{
+  for(int j=1;j<=i;j++)
+  {
+    System.out.print(j +" ");
+  }
+  System.out.println();
+}
+}
+}
+OYTPUT:
+Enter a number: 5
+1 
+1 2 
+1 2 3 
+1 2 3 4 
+1 2 3 4 5 
+-----------------------------------------------------------------------------------
+// STAR PATTERN
+
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[]) // Entry point
+{
+Scanner sc= new Scanner(System.in);
+System.out.print("Enter a number: ");
+int no=sc.nextInt();
+
+for(int i = 1;i<=no;i++)
+{
+  for(int j=1;j<=i;j++)
+  {
+    System.out.print("*");
+  }
+  System.out.println();
+}
+}
+}
+OUTPUT:
+Enter a number: 5
+*
+**
+***
+****
+*****
+-------------------------------------------------------------------------------
+// SAME NUMBER IN A ROW
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[]) // Entry point
+{
+Scanner sc= new Scanner(System.in);
+System.out.print("Enter a number: ");
+int no=sc.nextInt();
+
+for(int i = 1;i<=no;i++)
+{
+  for(int j=1;j<=i;j++)
+  {
+    System.out.print(i + " ");
+  }
+  System.out.println();
+}
+}
+}
+OUTPUT:
+Enter a number: 5
+1 
+2 2 
+3 3 3 
+4 4 4 4 
+5 5 5 5 5 
+
+------------------------------------------------------------------------------------
+//CONTINUOUS NUMBER
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[]) // Entry point
+{
+Scanner sc= new Scanner(System.in);
+System.out.print("Enter a number: ");
+int no=sc.nextInt();
+int a=1;
+for(int i = 1;i<=no;i++)
+{
+  for(int j=1;j<=i;j++)
+  {
+    System.out.print(a++ + " ");
+  }
+  System.out.println();
+}
+}
+}
+OUTPUT:
+Enter a number: 5
+1 
+2 3 
+4 5 6 
+7 8 9 10 
+11 12 13 14 15 
+--------------------------------------------------------------------------
+//PRYMID PATTERN
+
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[]) // Entry point
+{
+Scanner sc= new Scanner(System.in);
+System.out.print("Enter a number: ");
+int no=sc.nextInt();
+
+for(int i = 1;i<=no;i++)
+{
+for(int s=i;s<=no;s++)
+{
+  System.out.print(" ");
+}
+  for(int j=1;j<=i;j++)
+  {
+    System.out.print(i+ " ");
+  }
+  System.out.println();
+}
+}
+}
+OUTPUT:
+Enter a number: 5
+     1 
+    2 2 
+   3 3 3 
+  4 4 4 4 
+ 5 5 5 5 5
+-------------------------------------------------------------------------------
+//TWO PRYMID OPPOSIDE PATTERN
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[]) // Entry point
+{
+Scanner sc= new Scanner(System.in);
+System.out.print("Enter a number: ");
+int no=sc.nextInt();
+
+for(int i = 1;i<=no;i++)
+{
+for(int s=i;s<=no;s++)
+{
+  System.out.print(" ");
+}
+  for(int j=1;j<=i;j++)
+  {
+    System.out.print(i+ " ");
+  }
+  System.out.println();
+}
+for(int i = no;i>=1;i--)
+{
+for(int s=i;s<=no;s++)
+{
+  System.out.print(" ");
+}
+  for(int j=1;j<=i;j++)
+  {
+    System.out.print(i+ " ");
+  }
+  System.out.println();
+}
+}
+}
+OUTPUT:
+Enter a number: 5
+     1 
+    2 2 
+   3 3 3 
+  4 4 4 4 
+ 5 5 5 5 5 
+ 5 5 5 5 5 
+  4 4 4 4 
+   3 3 3 
+    2 2 
+     1 
+---------------------------------------------------------------------------------
+// INERTED PATTERN
+
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[]) // Entry point
+{
+Scanner sc= new Scanner(System.in);
+System.out.print("Enter a number: ");
+int no=sc.nextInt();
+for(int i = no;i>=1;i--)
+{
+for(int s=i;s<=no;s++)
+{
+  System.out.print(" ");
+}
+  for(int j=1;j<=i;j++)
+  {
+    System.out.print(j+ " ");
+  }
+  System.out.println();
+}
+for(int i = 1;i<=no;i++)
+{
+for(int s=i;s<=no;s++)
+{
+  System.out.print(" ");
+}
+  for(int j=1;j<=i;j++)
+  {
+    System.out.print(j+ " ");
+  }
+  System.out.println();
+}
+
+OUTPUT:
+Enter a number: 5
+ 1 2 3 4 5 
+  1 2 3 4 
+   1 2 3 
+    1 2 
+     1 
+     1 
+    1 2 
+   1 2 3 
+  1 2 3 4 
+ 1 2 3 4 5 
+--------------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+//homeworl
+//LC-263
+
+class Solution {
+    public boolean isUgly(int n) {
+        if (n <= 0) {
+            return false;
+        }
+
+        while (n % 2 == 0) {
+            n /= 2;
+        }
+
+        while (n % 3 == 0) {
+            n /= 3;
+        }
+
+        while (n % 5 == 0) {
+            n /= 5;
+        }
+
+        return n == 1;
+    }
+    }
+OUTPUT:
+Example 1:
+
+Input: n = 6
+Output: true
+Explanation: 6 = 2 × 3
+Example 2:
+
+Input: n = 1
+Output: true
+Explanation: 1 has no prime factors.
+---------------------------------------------------------------------------------------------
+// LC- 1952
+
+class Solution {
+    public boolean isThree(int n) {
+        int sqrt = (int) Math.sqrt(n);
+
+        if (sqrt * sqrt != n) {
+            return false;
+        }
+
+        for (int i = 2; i * i <= sqrt; i++) {
+            if (sqrt % i == 0) {
+                return false;
+            }
+        }
+
+        return sqrt > 1;
+    }
+}
+    
+OUTPUT:
+Example 1:
+
+Input: n = 2
+Output: false
+Explantion: 2 has only two divisors: 1 and 2.
+Example 2:
+
+Input: n = 4
+Output: true
+Explantion: 4 has three divisors: 1, 2, and 4.
+ -------------------------------------------------------------------------------------------
