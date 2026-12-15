@@ -1,0 +1,866 @@
+// LC- 3 FIRST UNIQUE CHARACTER IN ASTRING 
+
+class Solution{
+public int firstUniqChar(String s){
+int[]freq=new int[26];
+for(char c:s.toCharArray()){
+freq[c-'a']++;
+}
+for(int i=0;i<s.length();i++){
+if(freq[s.charAt(i)-'a']==1){
+return i;
+}
+}
+return -1;
+}
+}
+OUTPUT:
+ Example 1:
+
+Input: s = "leetcode"
+
+Output: 0
+
+Explanation:
+
+The character 'l' at index 0 is the first character that does not occur at any other index.
+
+Example 2:
+
+Input: s = "loveleetcode"
+
+Output: 2
+
+Example 3:
+
+Input: s = "aabb"
+
+Output: -1
+-----------------------------------------------------------------------------------------------------------------
+
+//LC- 451 SORT CHARACTERS BY FREQUENCY
+
+class Solution {
+    public String frequencySort(String s) {
+        int n = s.length();
+
+        int[] mp = new int[123];
+
+        for(char c : s.toCharArray()) mp[c]++;
+
+        Character[] t = new Character[s.length()];
+        for (int i = 0; i < s.length(); i++) {
+            t[i] = s.charAt(i);  
+        }
+
+        Arrays.sort(t, (a, b) -> {
+            if(mp[a] != mp[b]) return mp[b] - mp[a];
+            return a - b;
+        });
+
+        StringBuilder sb = new StringBuilder();
+
+        for(char ch : t){
+            sb.append(ch);
+        }
+
+        return sb.toString();
+    }
+}
+
+OUTPUT:
+Example 1:
+
+Input: s = "tree"
+Output: "eert"
+Explanation: 'e' appears twice while 'r' and 't' both appear once.
+So 'e' must appear before both 'r' and 't'. Therefore "eetr" is also a valid answer.
+Example 2:
+
+Input: s = "cccaaa"
+Output: "aaaccc"
+Explanation: Both 'c' and 'a' appear three times, so both "cccaaa" and "aaaccc" are valid answers.
+Note that "cacaca" is incorrect, as the same characters must be together.
+-------------------------------------------------------------------------------------------------------------------
+
+// example generate numbers dynamically 
+
+import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+    int arr[]={10,20,30,40,50};   Arrays.stream(arr).forEach(System.out::println);
+    }
+}
+
+output:
+
+10
+20
+30
+40
+50
+
+// another number
+
+import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+    int arr[]=IntStream.range(1,50).toArray();  
+    System.out.println(Arrays.toString(arr));
+    }
+}
+
+
+output:
+
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+
+-------------------------------------------------------------------------------------------------------------------
+
+import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+    int arr[]=IntStream.range(1,50).toArray(); 
+    int res[]=Arrays.stream(arr).filter(n->n%2==0).toArray();
+    System.out.println(Arrays.toString(res));
+//For Odd Number
+Arrays.stream(arr).filter(n->n%2!=0).forEach(System.out::println);
+    }
+}
+
+output:
+
+[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48]
+1
+3
+5
+7
+9
+11
+13
+15
+17
+19
+21
+23
+25
+27
+29
+31
+33
+35
+37
+39
+41
+43
+45
+47
+49
+
+-------------------------------------------------------------------------------------------------------------------
+//example 3
+
+import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+    System.out.println("Sum is : " + Arrays.stream(IntStream.range(1,10).toArray()).sum());
+    System.out.println("Max is : "+ Arrays.stream(IntStream.range(1,50).toArray()).max().getAsInt());
+    }
+}
+output:
+
+Sum is : 45
+Max is : 49
+-------------------------------------------------------------------------------------------------------------------
+
+// example 4 
+SQUARE OF NUMBERS
+
+import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int[] arr ={2,3,4,5,6};
+Arrays.stream(arr).map(n->n*n).forEach(System.out::println);
+    }
+}
+output:
+
+4
+9
+16
+25
+36
+
+-------------------------------------------------------------------------------------------------------------------
+
+//removing negative number
+//mapping take one by one elements
+
+import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int[] arr ={50,-10,5,-2,40,7};
+Arrays.stream(arr).map(n->Math.abs(n)).forEach(e->System.out.print(e+ " "));
+    }
+}
+
+output:
+
+50 10 5 2 40 7
+-------------------------------------------------------------------------------------------------------------------
+// example 6
+
+import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int[] arr ={10,20,30,10,50,10};
+Arrays.stream(arr).distinct().forEach(e->System.out.print(e+ " "));
+    }
+}
+
+output:
+
+10 20 30 50 
+-------------------------------------------------------------------------------------------------------------------
+// 
+
+class Solution {
+    public int[] topKFrequent(int[] nums, int k) {
+     HashMap<Integer,Integer> map= new HashMap<>();
+     for(int n:nums){
+        map.put(n,map.getOrDefault(n,0)+1);
+     }
+     List<Integer> lst=new ArrayList<>(map.KeySet());
+     lst.sort(a,b)->map.get(b)-map.get(a));
+     int res=new int[k];
+     for(int i=0;i<k;i++)
+       res[i] = lst.get(i);
+    return res;
+    }
+}
+
+output:
+
+Example 1:
+
+Input: nums = [1,1,1,2,2,3], k = 2
+
+Output: [1,2]
+
+Example 2:
+
+Input: nums = [1], k = 1
+
+Output: [1]
+-------------------------------------------------------------------------------------------------------------------
+
+//LC-347 TOP K FREQUENT ELEMENTS
+
+import java.util.*;
+class Solution {
+    public int[] topKFrequent(int[] nums, int k) {
+     HashMap<Integer,Integer> map= new HashMap<>();
+     for(int n:nums){
+        map.put(n,map.getOrDefault(n,0)+1);
+                 }
+     List<Integer> lst=new ArrayList<>(map.keySet());
+     lst.sort((a,b) ->map.get(b) - map.get(a));
+     int res[] = new int[k];
+     for(int i=0;i<k;i++)
+       res[i] = lst.get(i);
+    return res;
+    }
+}
+class Main
+{
+    public static void main(String args[]){
+    int nums[] ={1,1,1,2,2,3};
+    Solution s= new Solution();
+    int res[] = s.topKFrequent(nums,2);
+    for(int r:res)
+    System.out.print(r +" ");    
+    }
+}
+
+output:
+Example 1:
+
+Input: nums = [1,1,1,2,2,3], k = 2
+
+Output: [1,2]
+
+Example 2:
+
+Input: nums = [1], k = 1
+
+Output: [1]
+
+Example 3:
+
+Input: nums = [1,2,1,2,1,2,3,1,3,2], k = 2
+
+Output: [1,2]
+-----------------------------------------------------------------------------------------------------------------
+
+// LC-1365 HOW MANY NUMBERS ARE SMALLER THAN THE CURRENT NUMBER
+
+class Solution {
+    public int[] smallerNumbersThanCurrent(int[] nums) {
+        return Arrays.stream(nums).map(n->(int) Arrays.stream(nums).filter(x->x<n).count()).toArray();
+    }
+}  
+          
+OUTPUT:
+Example 1:
+
+Input: nums = [8,1,2,2,3]
+Output: [4,0,1,1,3]
+Explanation: 
+For nums[0]=8 there exist four smaller numbers than it (1, 2, 2 and 3). 
+For nums[1]=1 does not exist any smaller number than it.
+For nums[2]=2 there exist one smaller number than it (1). 
+For nums[3]=2 there exist one smaller number than it (1). 
+For nums[4]=3 there exist three smaller numbers than it (1, 2 and 2).
+------------------------------------------------------------------------------------------------------------------- 
+
+// LC- 1295 FIND NUMBERS WITH EVEN NUMBER OF DIGITS
+
+class Solution {
+    public int findNumbers(int[] nums) {
+    return(int)Arrays.stream(nums).filter(n->String.valueOf(n).length()%2==0).count();    
+    }
+}
+
+output:
+
+Example 1:
+
+Input: nums = [12,345,2,6,7896]
+Output: 2
+Explanation: 
+12 contains 2 digits (even number of digits). 
+345 contains 3 digits (odd number of digits). 
+2 contains 1 digit (odd number of digits). 
+6 contains 1 digit (odd number of digits). 
+7896 contains 4 digits (even number of digits). 
+Therefore only 12 and 7896 contain an even number of digits.
+-------------------------------------------------------------------------------------------------------------------
+
+// LC 414 THIRD MAXIMUM NUMBERS
+
+class Solution {
+    public int thirdMax(int[] nums) {
+        int[] res =Arrays.stream(nums).distinct().sorted().toArray();
+        if(res.length<3)
+        return res[res.length-1];
+
+        return res[res.length-3];
+    }
+}
+
+OUTPUT:
+
+Example 1:
+Input: nums = [3,2,1]
+Output: 1
+Explanation:
+The first distinct maximum is 3.
+The second distinct maximum is 2.
+The third distinct maximum is 1.
+Example 2:
+Input: nums = [1,2]
+Output: 2
+Explanation:
+The first distinct maximum is 2.
+The second distinct maximum is 1.
+The third distinct maximum does not exist, so the maximum (2) is returned instead.
+-------------------------------------------------------------------------------------------------------------------
+
+// 
+
+import java.util.*;
+class Emp {
+    int eno,sal;
+    String ename;
+    void input(int e,int s,String na)
+    {
+        eno=e;
+        sal=s;
+        ename=na;
+    }
+        void display(){
+            System.out.println("Emp No: " + eno);
+            System.out.println("Emp Sal: "+sal);
+            System.out.println("Emp Name: "+ename);
+            }
+    }
+ class Main{
+    public static void main(String args[]) {
+       Emp e= new Emp();
+        e.input(4001,200000,"Dhanu");
+        e.display();
+    }
+}
+
+output:
+
+Emp No: 4001
+Emp Sal: 200000
+Emp Name: Dhanu
+-------------------------------------------------------------------------------------------------------------------
+
+//
+
+import java.util.*;
+class Emp {
+    int eno,sal;
+    String ename;
+    void input(int e,int s,String na)
+    {
+        eno=e;
+        sal=s;
+        ename=na;
+    }
+        void display(){
+            System.out.println("Emp No: " + eno);
+            System.out.println("Emp Sal: "+sal);
+            System.out.println("Emp Name: "+ename);
+            }
+    }
+ class Main{
+    public static void main(String args[]) {
+      Scanner sc= new Scanner(System.in);
+       System.out.print("Enter No: ");
+       int no=sc.nextInt();
+       sc.nextLine();
+       Emp e[]=new Emp[no];
+       for(int i=0;i<no;i++){
+       System.out.print("Enter Name: ");
+       String na= sc.nextLine();
+       System.out.print("Enter Regno: ");
+       int r= sc.nextInt();
+       System.out.print("Enter salary: ");
+       int s= sc.nextInt();
+       e[i]=new Emp();
+       e[i].input(r,s,na);
+       sc.nextLine();
+    }
+    for(int i=0;i<no;i++)
+    e[i].display();
+
+    }
+    }
+
+output:
+Enter No: 1
+Enter Name: dhanu
+Enter Regno: 13
+Enter salary: 500000
+Emp No: 13
+Emp Sal: 500000
+Emp Name: dhanu
+-------------------------------------------------------------------------------------------------------------------
+
+// assessment questions
+
+1.
+Problem Statement
+
+An e-commerce company maintains a daily order-processing log. Each order record contains three fields separated by the pipe (|) delimiter:
+
+OrderID|ProcessingTime|Status
+The status is one of COMPLETED, PENDING or CANCELLED. The operations team needs a summary of successfully completed orders.
+
+Your task is to count completed orders, calculate their total processing time, and display their IDs in their original input order.
+
+Use String parsing/tokenization to extract the fields and use StringBuilder to construct the final list of completed order IDs. Do not use HashMap or Set.
+
+Input Format
+
+The first line contains integer N, the number of order records.
+The next N lines each contain a record in the format OrderID|ProcessingTime|Status.
+Output Format
+
+Print three lines: the number of completed orders; the total processing time of completed orders; and the comma-separated IDs of completed orders. If none are completed, print NONE on the third line.
+
+Constraints
+
+1 ≤ N ≤ 10000
+Order IDs contain uppercase English letters and digits.
+Processing time is a positive integer.
+Status is COMPLETED, PENDING or CANCELLED.
+All records follow the specified format.
+Sample Test Case 1
+
+Input:
+5
+ORD101|12|COMPLETED
+ORD102|8|PENDING
+ORD103|15|COMPLETED
+ORD104|5|CANCELLED
+ORD105|10|COMPLETED
+
+Output:
+3
+37
+ORD101,ORD103,ORD105
+Explanation: ORD101, ORD103 and ORD105 are completed. Their processing times total 12 + 15 + 10 = 37.
+
+Sample Test Case 2
+
+Input:
+4
+ORD201|10|PENDING
+ORD202|15|CANCELLED
+ORD203|20|PENDING
+ORD204|5|CANCELLED
+
+Output:
+0
+0
+NONE
+Explanation: No order has COMPLETED status.
+
+📄
+Sample Test Cases
+
+Input:
+5
+ORD101|12|COMPLETED
+ORD102|8|PENDING
+ORD103|15|COMPLETED
+ORD104|5|CANCELLED
+ORD105|10|COMPLETED
+Expected Output:
+3
+37
+ORD101,ORD103,ORD105
+Input:
+4
+ORD201|10|PENDING
+ORD202|15|CANCELLED
+ORD203|20|PENDING
+ORD204|5|CANCELLED
+Expected Output:
+0
+0
+NONE
+-------------------------------------------------------------------------------------------------------------------
+
+2.
+Problem Statement
+
+A telecommunications company operates a centralized IT support centre that receives incident reports from multiple departments. Every incident has an incident ID, a priority level and an arrival sequence.
+
+Priority levels are:
+
+5 – Critical
+4 – High
+3 – Medium
+2 – Low
+1 – Informational
+Determine the order in which incidents must be processed using these rules:
+
+Higher-priority incidents are processed first.
+If two incidents have the same priority, the incident received earlier is processed first.
+Each incident is processed exactly once.
+Use Java PriorityQueue and a custom Comparator. Do not sort the input array directly. Preserve arrival order when priorities are equal.
+
+Input Format
+
+The first line contains integer N, the number of incidents.
+The next N lines each contain an IncidentID and Priority separated by whitespace.
+Output Format
+
+Print the incident IDs in processing order, separated by single spaces.
+
+Constraints
+
+1 ≤ N ≤ 100000
+1 ≤ Priority ≤ 5
+Incident IDs contain uppercase English letters and digits.
+All incident IDs are unique.
+Sample Test Case 1
+
+Input:
+6
+INC101 2
+INC102 5
+INC103 3
+INC104 5
+INC105 1
+INC106 3
+
+Output:
+INC102 INC104 INC103 INC106 INC101 INC105
+Explanation: Higher priorities are processed first. For equal priorities, earlier arrival order is preserved.
+
+Sample Test Case 2
+
+Input:
+5
+T101 1
+T102 2
+T103 3
+T104 4
+T105 5
+
+Output:
+T105 T104 T103 T102 T101
+Explanation: All priorities differ, so incidents are processed in descending priority order.
+
+📄
+Sample Test Cases
+
+Input:
+6
+INC101 2
+INC102 5
+INC103 3
+INC104 5
+INC105 1
+INC106 3
+Expected Output:
+INC102 INC104 INC103 INC106 INC101 INC105
+Input:
+5
+T101 1
+T102 2
+T103 3
+T104 4
+T105 5
+Expected Output:
+T105 T104 T103 T102 T101
+-------------------------------------------------------------------------------------------------------------------
+3.
+An IT company processes employee overtime records at the end of every month. The payroll department receives overtime hours from multiple employees. Some records may contain invalid values due to manual data-entry errors.
+
+Process each record using these rules:
+
+Overtime hours must be a valid integer.
+Accepted overtime hours must be between 0 and 16 inclusive.
+Non-numeric values must be rejected.
+Numeric values outside the permitted range must also be rejected.
+Read N employee overtime records as strings. Calculate the number of accepted records, the number of rejected records, and the total overtime hours from accepted records.
+
+Use Integer wrapper-class conversion, handle invalid numeric conversions using exception handling, and create and handle a custom exception for values outside the permitted range.
+
+Input Format
+
+The first line contains integer N, the number of employee records.
+The next N lines each contain one overtime value as a string.
+Output Format
+
+Print three space-separated integers: accepted records, rejected records, and total accepted overtime hours.
+
+Constraints
+
+1 ≤ N ≤ 10000
+Each input record contains at most 20 characters.
+Valid overtime hours are between 0 and 16 inclusive.
+Sample Test Case 1
+
+Input:
+6
+8
+12
+abc
+18
+0
+-3
+
+Output:
+3 3 20
+Explanation: 8, 12 and 0 are accepted. The values abc, 18 and -3 are rejected. The accepted total is 20.
+
+Sample Test Case 2
+
+Input:
+5
+16
+15
+six
+10
+25
+
+Output:
+3 2 41
+Explanation: 16, 15 and 10 are accepted. six is non-numeric and 25 is outside the permitted range. The accepted total is 41.
+
+📄
+Sample Test Cases
+
+Input:
+6
+8
+12
+abc
+18
+0
+-3
+Expected Output:
+3 3 20
+Input:
+5
+16
+15
+six
+10
+25
+Expected Output:
+3 2 41
+-------------------------------------------------------------------------------------------------------------------
+//1603 design parking system
+
+class ParkingSystem {
+
+    // Number of empty slots for each type of car
+    int[] empty;
+
+    public ParkingSystem(int big, int medium, int small) {
+        this.empty = new int[]{big, medium, small};
+    }
+
+    public boolean addCar(int carType) {
+
+        // If space is available, allocate and return True
+        if (this.empty[carType - 1] > 0) {
+            this.empty[carType - 1]--;
+            return true;
+        }
+
+        // Else, return False
+        return false;
+    }
+}
+
+output:
+Example 1:
+Input
+["ParkingSystem", "addCar", "addCar", "addCar", "addCar"]
+[[1, 1, 0], [1], [2], [3], [1]]
+Output
+[null, true, true, false, false]
+
+------------------------------------------------------------------------------------------------------------------
+
+//LC-705 DESIGN HASHSET
+
+class MyHashSet {
+boolean[] set;
+    public MyHashSet() {
+        set = new boolean[1000001];
+    }
+    
+    public void add(int key) {
+        set[key]=true;
+    }
+    
+    public void remove(int key) {
+        set[key]=false;
+    }
+    
+    public boolean contains(int key) {
+        return set[key];
+    }
+}
+
+/**
+ * Your MyHashSet object will be instantiated and called as such:
+ * MyHashSet obj = new MyHashSet();
+ * obj.add(key);
+ * obj.remove(key);
+ * boolean param_3 = obj.contains(key);
+ */
+
+OUTPUT:
+
+Example 1:
+
+Input
+["MyHashSet", "add", "add", "contains", "contains", "add", "contains", "remove", "contains"]
+[[], [1], [2], [1], [3], [2], [2], [2], [2]]
+Output
+[null, null, null, true, false, null, true, null, false]
+-----------------------------------------------------------------------------------------------------------------
+
+//LC 706 DESIGN HASHMAP
+
+class MyHashMap {
+int[] arr;
+    public MyHashMap() {
+        arr=new int[1000001];
+        for(int i=0;i<arr.length;i++)
+        arr[i]=-1;
+    }
+    
+    public void put(int key, int value) {
+       arr[key]=value; 
+    }
+    
+    public int get(int key) {
+        return arr[key];
+    }
+    
+    public void remove(int key) {
+        arr[key]=-1;
+    }
+}
+
+/**
+ * Your MyHashMap object will be instantiated and called as such:
+ * MyHashMap obj = new MyHashMap();
+ * obj.put(key,value);
+ * int param_2 = obj.get(key);
+ * obj.remove(key);
+ */
+
+output:
+
+Example 1:
+
+Input
+["MyHashMap", "put", "put", "get", "get", "put", "get", "remove", "get"]
+[[], [1, 1], [2, 2], [1], [3], [2, 1], [2], [2], [2]]
+Output
+[null, null, null, 1, -1, null, 1, null, -1]
+-------------------------------------------------------------------------------------------------------------------
+//LC-303 RANGE SUM QUERY-IMMUTABLE
+
+class NumArray {
+int[] nums; 
+    public NumArray(int[] nums) {
+        this.nums=nums;
+    }
+    
+    public int sumRange(int left, int right) {
+        int sum=0;
+        for(int i=left;i<=right;i++)
+        sum=sum+nums[i];
+        return sum;
+    }
+}
+
+/**
+ * Your NumArray object will be instantiated and called as such:
+ * NumArray obj = new NumArray(nums);
+ * int param_1 = obj.sumRange(left,right);
+ */
+
+OUTPUT:
+Example 1:
+
+Input
+["NumArray", "sumRange", "sumRange", "sumRange"]
+[[[-2, 0, 3, -5, 2, -1]], [0, 2], [2, 5], [0, 5]]
+Output
+[null, 1, -1, -3]
+-------------------------------------------------------------------------------------------------------------------
+
