@@ -1,0 +1,491 @@
+LC-933 NUMBER OF RECENT CALLS
+
+class RecentCounter {
+    private static final int[] records = new int[10000]; //
+    private int start;
+    private int end;
+
+    public RecentCounter() {        
+        start = 0;
+        end = 0;
+    }
+    
+    public int ping(int t) {
+        while (start < end && (t - records[start] > 3000)) { 
+            start++; // if the difference in time is greater than 3000ms, 
+            // than increase the value of start unitl it's equal or less than 3000ms.
+        }
+        records[end++] = t; // Inserting the current time at the end
+        return end - start; // Returning the answer including the element added just now.
+    }
+}
+
+OUTPUT:
+Example 1:
+
+Input
+["RecentCounter", "ping", "ping", "ping", "ping"]
+[[], [1], [100], [3001], [3002]]
+Output
+[null, 1, 2, 3, 3]
+
+Explanation
+RecentCounter recentCounter = new RecentCounter();
+recentCounter.ping(1);     // requests = [1], range is [-2999,1], return 1
+recentCounter.ping(100);   // requests = [1, 100], range is [-2900,100], return 2
+recentCounter.ping(3001);  // requests = [1, 100, 3001], range is [1,3001], return 3
+recentCounter.ping(3002);  // requests = [1, 100, 3001, 3002], range is [2,3002], return 3
+-------------------------------------------------------------------------------------------------------------------
+
+LC-1396 DESIGN UNDERGROUND SYSTEM
+
+class UndergroundSystem {
+    Map<Integer, Pair<String, Integer>> checkInMap = new HashMap<>();  // Uid - {StationName, Time}
+    Map<String, Pair<Double, Integer>> routeMap = new HashMap<>(); // RouteName - {TotalTime, Count}
+
+    public UndergroundSystem() {}
+
+    public void checkIn(int id, String stationName, int t) {
+        checkInMap.put(id, new Pair<>(stationName, t));
+    }
+
+    public void checkOut(int id, String stationName, int t) {
+        Pair<String, Integer> checkIn = checkInMap.get(id);
+        checkInMap.remove(id); // Remove after using it which will not make HashTable big
+
+        String routeName = checkIn.getKey() + "_" + stationName;
+        int totalTime = t - checkIn.getValue();
+
+        Pair<Double, Integer> route = routeMap.getOrDefault(routeName, new Pair<>(0.0, 0));
+        routeMap.put(routeName, new Pair<>(route.getKey() + totalTime, route.getValue() + 1));
+    }
+
+    public double getAverageTime(String startStation, String endStation) {
+        String routeName = startStation + "_" + endStation;
+        Pair<Double, Integer> trip = routeMap.get(routeName);
+        return trip.getKey() / trip.getValue();
+    }
+}
+OUTPUT:
+Example 1:
+
+Input
+["UndergroundSystem","checkIn","checkIn","checkIn","checkOut","checkOut","checkOut","getAverageTime","getAverageTime","checkIn","getAverageTime","checkOut","getAverageTime"]
+[[],[45,"Leyton",3],[32,"Paradise",8],[27,"Leyton",10],[45,"Waterloo",15],[27,"Waterloo",20],[32,"Cambridge",22],["Paradise","Cambridge"],["Leyton","Waterloo"],[10,"Leyton",24],["Leyton","Waterloo"],[10,"Waterloo",38],["Leyton","Waterloo"]]
+
+Output
+[null,null,null,null,null,null,null,14.00000,11.00000,null,11.00000,null,12.00000]
+
+Explanation
+UndergroundSystem undergroundSystem = new UndergroundSystem();
+undergroundSystem.checkIn(45, "Leyton", 3);
+undergroundSystem.checkIn(32, "Paradise", 8);
+undergroundSystem.checkIn(27, "Leyton", 10);
+undergroundSystem.checkOut(45, "Waterloo", 15);  // Customer 45 "Leyton" -> "Waterloo" in 15-3 = 12
+undergroundSystem.checkOut(27, "Waterloo", 20);  // Customer 27 "Leyton" -> "Waterloo" in 20-10 = 10
+undergroundSystem.checkOut(32, "Cambridge", 22); // Customer 32 "Paradise" -> "Cambridge" in 22-8 = 14
+undergroundSystem.getAverageTime("Paradise", "Cambridge"); // return 14.00000. One trip "Paradise" -> "Cambridge", (14) / 1 = 14
+undergroundSystem.getAverageTime("Leyton", "Waterloo");    // return 11.00000. Two trips "Leyton" -> "Waterloo", (10 + 12) / 2 = 11
+undergroundSystem.checkIn(10, "Leyton", 24);
+undergroundSystem.getAverageTime("Leyton", "Waterloo");    // return 11.00000
+undergroundSystem.checkOut(10, "Waterloo", 38);  // Customer 10 "Leyton" -> "Waterloo" in 38-24 = 14
+undergroundSystem.getAverageTime("Leyton", "Waterloo");    // return 12.00000. Three trips "Leyton" -> "Waterloo", (10 + 12 + 14) / 3 = 12
+-------------------------------------------------------------------------------------------------------------------
+//
+
+import java.util.*;
+
+class Emp {
+  int empno=1001;
+  String ename="XYZ";
+}
+class Main
+  {
+     public static void main(String[] args) {
+    Emp e=new Emp();
+    System.out.println(e);
+    System.out.println(e.empno);
+    System.out.println(e.ename);
+    System.out.println(e);
+    System.out.println(new Emp().empno);   
+    System.out.println(new Emp().ename);   
+    System.out.println(new Emp());   
+    System.out.println(new Emp());   
+    
+     }
+}
+output:
+
+Emp@1dbd16a6
+1001
+XYZ
+Emp@1dbd16a6
+1001
+XYZ
+Emp@7ad041f3
+Emp@251a69d7
+-----------------------------------------------------------------------------------------------------------------
+// constructor
+
+import java.util.*;
+
+class Emp {
+  int empno=1001;//instance variable
+  String ename="XYZ";//instance variable
+
+public Emp()//default constructor
+{
+ System.out.println(" From default constructor");
+}
+public Emp(int empno,String ename)//parametrized  constructor
+{
+this.empno=empno;
+this.ename=ename;
+}
+void display()
+{
+  System.out.println(empno);
+   System.out.println(ename);
+}
+}
+class Main
+  {
+     public static void main(String[] args) {
+    Emp e=new Emp();
+    e=new Emp(10001,"dhanu");
+    e.display();
+     }
+}
+
+OUTPUT:
+ From default constructor
+10001
+dhanu
+-----------------------------------------------------------------------------------------------------------------
+
+// default values
+
+import java.util.*;
+class Main
+  {
+    static int i;
+    static char ch;
+    static String str;
+    static float f;
+    public static void main(String args[])//predefined static method
+    {
+     System.out.println("Default i value: "+ i);
+     System.out.println("Default char value: "+ ch);
+     System.out.println("Default string value: "+ str);
+     System.out.println("Default float value: "+ f);
+     }
+}
+
+output:
+
+Default i value: 0
+Default char value: 
+Default string value: null
+Default float value: 0.0
+-------------------------------------------------------------------------------------------------------------
+// example
+
+import java.util.*;
+class Emp
+  {
+    String ename;
+    int eno;
+    public Emp() // step 3
+      {
+      this(1001,"ABC");
+      System.out.println("From default con
+
+
+
+structor");//step 8
+    }
+    public Emp(int eno,String ename)// step 4
+    {
+      this(200000);
+     System.out.println("Emp No: "+eno); // step 7
+     System.out.println("Emp Name: "+ename);//step 7
+    }
+    public Emp(int sal)// step 5
+    {
+     System.out.println("Salary: "+ sal); // step 6
+     }
+  }
+   class Main{
+    public static void main(String args[])//predefined static method, step 1
+    {
+    Emp e= new Emp();// step2
+     }
+}
+  
+output:
+Salary: 200000
+Emp No: 1001
+Emp Name: ABC
+From default constructor
+-------------------------------------------------------------------------------------------------------
+//ATM example
+
+import java.util.*;
+
+class ATM
+{
+static int p;
+public ATM()
+{ 
+System.out.print("Welcome Ur Name .... "); 
+}
+
+public ATM(int p)
+{ 
+ this.p=p; 
+}
+
+
+public ATM(int Amt,char T)
+{
+if(T=='W')
+{
+this.p=this.p-Amt;
+System.out.println("You have Withdrawn : " + Amt + " Rs/-");
+}
+else if(T=='D')
+{
+this.p=this.p+Amt;
+System.out.println("You have Deposited: " + Amt + " Rs/-");
+}
+}
+public ATM(char T)
+{
+System.out.println("Balance Amount is : " + this.p);
+}
+}
+
+class AtmConstructor
+{
+static ATM d;
+static int n,P=0;
+
+static void options()
+{
+System.out.println("\n\t Select One Option : \n\t 1. Deposit \n\t 2. Withdraw  \n\t 3. Balance \n\t 4. Quit");
+Scanner sc=new Scanner(System.in);
+n=sc.nextInt();
+
+if(n==1)
+{
+System.out.print("\nEnter Amount to Deposit  :  ");
+P=sc.nextInt();
+d=new ATM(P,'D');
+options();
+}
+else if(n==2)
+{
+System.out.print("\nEnter Amount to Withdraw : ");
+P=sc.nextInt();
+d=new ATM(P,'W');
+options();
+}
+
+else if(n==3)
+{
+d=new ATM('B');
+options();
+}
+
+else if(n==4)
+{
+System.exit(0);
+}
+}
+
+public static void main(String args[])
+{
+ATM d;
+Scanner sc=new Scanner(System.in);
+
+d=new ATM();
+
+System.out.print("\nEnter Principle Amount  : ");
+P=sc.nextInt();
+d=new ATM(P);
+
+options();
+}
+}
+
+output:
+
+Welcome Ur Name .... 
+Enter Principle Amount  : 10000
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+1
+
+Enter Amount to Deposit  :  20000
+You have Deposited: 20000 Rs/-
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+3
+Balance Amount is : 30000
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+4 
+-------------------------------------------------------------------------------------------------------------------
+
+// copy constructor
+
+import java.util.*;
+
+class Emp{
+    String ename;
+    int sal;
+    public Emp(String ename,int sal)// two parameter constructor
+    {
+        this.ename=ename;
+        this.sal=sal;
+    }
+    public Emp(Emp obj)//constr parameter , copy constructor
+    {
+        ename="Mr." + obj.ename;
+        sal=obj.sal+5000;
+    }
+    void showData()
+    {
+        System.out.println("Emp Name: "+ ename);
+        System.out.println("Salary: "+ sal);
+    }
+}
+public class main
+{
+    public static void main(String[] args)
+    {
+        Emp e1= new Emp("ABC" , 150000);
+        e1.showData();
+        Emp e2= new Emp(e1);
+        e2.showData();
+    }
+
+output:
+
+Emp Name: ABC
+Salary: 150000
+Emp Name: Mr.ABC
+Salary: 155000
+-------------------------------------------------------------------------------------------------------------------
+
+//LC-303 RANGE SUM QUERY- IMMUTABLE
+
+class NumMatrix {
+    int res[][];
+    public NumMatrix(int[][] matrix) {
+        int rows=matrix.length;
+        int cols=matrix[0].length;
+        res=new int[rows+1][cols+1];
+        for(int i=1;i<=rows;i++){
+            for(int j =1;j<=cols;j++){
+                res[i][j]=matrix[i-1][j-1]+res[i-1][j] + res[i][j-1] - res[i-1][j-1];
+            }
+        }
+    }
+    
+    public int sumRegion(int row1, int col1, int row2, int col2) {
+        return res[row2+1][col2+1]-res[row1][col2+1]-res[row2+1][col1]+res[row1][col1];
+    }
+}
+
+/**
+ * Your NumMatrix object will be instantiated and called as such:
+ * NumMatrix obj = new NumMatrix(matrix);
+ * int param_1 = obj.sumRegion(row1,col1,row2,col2);
+ */
+OUTPUT:
+Input
+["NumMatrix", "sumRegion", "sumRegion", "sumRegion"]
+[[[[3, 0, 1, 4, 2], [5, 6, 3, 2, 1], [1, 2, 0, 1, 5], [4, 1, 0, 1, 7], [1, 0, 3, 0, 5]]], [2, 1, 4, 3], [1, 1, 2, 2], [1, 2, 2, 4]]
+Output
+[null, 8, 11, 12]
+
+Explanation
+NumMatrix numMatrix = new NumMatrix([[3, 0, 1, 4, 2], [5, 6, 3, 2, 1], [1, 2, 0, 1, 5], [4, 1, 0, 1, 7], [1, 0, 3, 0, 5]]);
+numMatrix.sumRegion(2, 1, 4, 3); // return 8 (i.e sum of the red rectangle)
+numMatrix.sumRegion(1, 1, 2, 2); // return 11 (i.e sum of the green rectangle)
+numMatrix.sumRegion(1, 2, 2, 4); // return 12 (i.e sum of the blue rectangle)
+ 
+---------------------------------------------------------------------------------------------
+LC-1472 DESIGN BROWSER HISTORY
+
+class BrowserHistory {
+ArrayList<String>history;
+int cur;
+    public BrowserHistory(String homepage) {
+        history=new ArrayList<>();
+        history.add(homepage);
+        cur=0;
+    }
+    
+    public void visit(String url) {
+        while (history.size()>cur+1)
+        {
+            history.remove(history.size()-1); // for index
+        }
+        history.add(url);
+        cur++;
+    }
+    
+    public String back(int steps) {
+        cur=Math.max(0,cur-steps); // browserHistory.back(7)
+        return history.get(cur);
+    }
+    
+    public String forward(int steps) {
+        cur=Math.min(history.size()-1,cur+steps);
+        return history.get(cur);
+    }
+}
+
+/**
+ * Your BrowserHistory object will be instantiated and called as such:
+ * BrowserHistory obj = new BrowserHistory(homepage);
+ * obj.visit(url);
+ * String param_2 = obj.back(steps);
+ * String param_3 = obj.forward(steps);
+ */
+
+output:
+
+Input:
+["BrowserHistory","visit","visit","visit","back","back","forward","visit","forward","back","back"]
+[["leetcode.com"],["google.com"],["facebook.com"],["youtube.com"],[1],[1],[1],["linkedin.com"],[2],[2],[7]]
+Output:
+[null,null,null,null,"facebook.com","google.com","facebook.com",null,"linkedin.com","google.com","leetcode.com"]
+
+Explanation:
+BrowserHistory browserHistory = new BrowserHistory("leetcode.com");
+browserHistory.visit("google.com");       // You are in "leetcode.com". Visit "google.com"
+browserHistory.visit("facebook.com");     // You are in "google.com". Visit "facebook.com"
+browserHistory.visit("youtube.com");      // You are in "facebook.com". Visit "youtube.com"
+browserHistory.back(1);                   // You are in "youtube.com", move back to "facebook.com" return "facebook.com"
+browserHistory.back(1);                   // You are in "facebook.com", move back to "google.com" return "google.com"
+browserHistory.forward(1);                // You are in "google.com", move forward to "facebook.com" return "facebook.com"
+browserHistory.visit("linkedin.com");     // You are in "facebook.com". Visit "linkedin.com"
+browserHistory.forward(2);                // You are in "linkedin.com", you cannot move forward any steps.
+browserHistory.back(2);                   // You are in "linkedin.com", move back two steps to "facebook.com" then to "google.com". return "google.com"
+browserHistory.back(7);                   // You are in "google.com", you can move back only one step to "leetcode.com". return "leetcode.com"
+ ----------------------------------------------------------------------------------------------
