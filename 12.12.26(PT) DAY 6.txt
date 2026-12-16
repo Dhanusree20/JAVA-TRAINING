@@ -1,0 +1,598 @@
+//LC-8 STRING TO INTEGER (atoi)
+
+class Solution {
+    public int myAtoi(String s) {
+        int i = 0;
+        int n = s.length();
+
+        // 1. Ignore leading whitespace
+        while (i < n && s.charAt(i) == ' ') {
+            i++;
+        }
+
+        // 2. Determine sign
+        int sign = 1;
+
+        if (i < n && (s.charAt(i) == '-' || s.charAt(i) == '+')) {
+            sign = (s.charAt(i) == '-') ? -1 : 1;
+            i++;
+        }
+
+        // 3. Convert digits
+        long num = 0;
+
+        while (i < n && s.charAt(i) >= '0' && s.charAt(i) <= '9') {
+            int digit = s.charAt(i) - '0';
+
+            num = num * 10 + digit;
+
+            // 4. Handle 32-bit integer overflow
+            if (sign == 1 && num > Integer.MAX_VALUE) {
+                return Integer.MAX_VALUE;
+            }
+
+            if (sign == -1 && -num < Integer.MIN_VALUE) {
+                return Integer.MIN_VALUE;
+            }
+
+            i++;
+        }
+
+        return (int) (num * sign);
+    }
+}
+
+OUTPUT:
+Example 1:
+
+Input: s = "42"
+
+Output: 42
+
+Explanation:
+
+The underlined characters are what is read in and the caret is the current reader position.
+Step 1: "42" (no characters read because there is no leading whitespace)
+         ^
+Step 2: "42" (no characters read because there is neither a '-' nor '+')
+         ^
+Step 3: "42" ("42" is read in)
+           ^
+---------------------------------------------------------------------------------------------------------
+
+//LC-14 LONGEST COMMON PREFIX
+
+class Solution {
+    public String longestCommonPrefix(String[] strs) {
+
+        String prefix = strs[0];
+
+        for (int i = 1; i < strs.length; i++) {
+
+            while (!strs[i].startsWith(prefix)) {
+
+                prefix = prefix.substring(0, prefix.length() - 1);
+
+                if (prefix.isEmpty()) {
+                    return "";
+                }
+            }
+        }
+
+        return prefix;
+    }
+}
+
+OUTPUT:
+Example 1:
+
+Input: strs = ["flower","flow","flight"]
+Output: "fl"
+Example 2:
+
+Input: strs = ["dog","racecar","car"]
+Output: ""
+Explanation: There is no common prefix among the input strings.
+ --------------------------------------------------------------------------------------------------------------
+
+//LC-1108 defanging IP Address
+
+class Solution {
+    public String defangIPaddr(String address) {
+
+        return address.replace(".", "[.]");
+
+    }
+}
+
+output:
+Example 1:
+
+Input: address = "1.1.1.1"
+Output: "1[.]1[.]1[.]1"
+
+Example 2:
+
+Input: address = "255.100.50.0"
+Output: "255[.]100[.]50[.]0"
+--------------------------------------------------------------------------------------
+//LC-443 string compression 
+
+class Solution {
+    public int compress(char[] chars) {
+        int i=0;
+        int idx=0;
+        while(i<chars.length)
+        {
+            char ch=chars[i];
+            int cnt=0;
+            while(i<chars.length && chars[i]==ch){
+                cnt++;
+                i++;
+            }
+            chars[idx++]=ch;
+            if(cnt>1){
+                String s=String.valueOf(cnt);
+                for(int j=0;j<s.length();j++)
+                {
+                    chars[idx++]=s.charAt(j);
+                }
+            }
+        }
+        return idx;
+    }
+}
+
+OUTPUT:
+Example 1:
+
+Input: chars = ["a","a","b","b","c","c","c"]
+Output: 6
+Explanation: The groups are "aa", "bb", and "ccc". This compresses to "a2b2c3".
+After modifying the input array in-place, the first 6 characters of chars should be ["a","2","b","2","c","3"].
+Example 2:
+
+Input: chars = ["a"]
+Output: 1
+Explanation: The only group is "a", which remains uncompressed since it is a single character.
+After modifying the input array in-place, the first character of chars should be ["a"].
+
+
+-----------------------------------------------------------------------------------------------------
+
+// autoboxing
+
+import java.util.Scanner;
+class Main {
+public static void main(String args[]){
+   System.out.println("Auto boxing: ");
+   int i=20;
+   Integer j=new  Integer(i);
+   System.out.println(j);
+   float f = 12.50f;
+   Float f1= new Float(f);
+   System.out.println(f1);
+
+   char c='N';
+   Character c1=new Character(c);
+   System.out.println(c1);    
+   }
+}
+
+output:
+Auto boxing: 
+20
+12.5
+N
+--------------------------------------------------------------------------------------------------------
+//unboxing
+import java.util.Scanner;
+class Main {
+public static void main(String args[]){
+   System.out.println("Auto unboxing: ");
+   Integer i1=new Integer(15);
+   int i=i1;
+    System.out.println(i);
+    Float f1= new Float(12.50f); 
+    float f=f1;
+   System.out.println(f);
+   Character c1=new Character('N');
+   char c=c1;
+   System.out.println(c);    
+   }
+}
+output:
+Auto boxing: 
+15
+12.5
+N
+-------------------------------------------------------------------------------------------------------
+//
+
+import java.util.Scanner;
+class Main {
+public static void main(String args[]){
+int i=0;
+long l =0L;
+float f= 0.0f;
+double d=0.0D;
+
+System.out.println("norrowing");
+Float f1 = new Float("23.50");
+i=f1.intValue();
+System.out.println(i);
+Double d1= new Double("73.14459");
+l=d1.longValue();
+System.out.println(l);
+
+   }
+}
+OUTPUT:
+norrowing
+23
+3
+------------------------------------------------------------------------------------------------
+
+import java.util.Scanner;
+class Main {
+public static void main(String args[]){
+Integer i1= new Integer(100);
+Integer i2= new Integer("100");
+
+Float f1= new Float(100.50f);
+Float f2= new Float("100.50");
+Float f3= new Float(100.50d);
+
+Double d1= new Double(100.50);
+Double d2= new Double("100.50d");
+
+Character c1 = new Character('N');
+Character c22 = new Character("NGP");// RETURNS ERROR
+   }
+}
+------------------------------------------------------------------------------------------------------
+// LC- 66 PLUS ONE
+
+class Solution {
+    public int[] plusOne(int[] digits) {
+        for(int i = digits.length - 1; i >= 0; i--) {
+            if(digits[i] < 9) {
+                digits[i] ++;
+                return digits;
+            }
+            digits[i] = 0;
+        }   
+        int res[] = new int[digits.length + 1];
+        res[0] = 1;
+        return res;
+    }
+}
+
+OUTPUT:
+Example 1:
+
+Input: digits = [1,2,3]
+
+Output: [1,2,4]
+
+Explanation:
+
+The array represents the integer 123. Incrementing by one gives 123 + 1 = 124. The last digit is less than 9, so only it changes.
+
+Example 2:
+
+Input: digits = [4,3,2,1]
+
+Output: [4,3,2,2]
+
+Explanation:
+
+The array represents the integer 4321. Incrementing by one gives 4321 + 1 = 4322. The leading digits are untouched.
+-------------------------------------------------------------------------------------------------------------------
+TYPES OF ERROR:
+I. complie-time error:
+1. Missing semicolon.
+2. Missing brackets in classes or methods.
+3. Missing double quotes in strings.
+4. Use of undeclared variables.
+5. Incompatible types in assignments/initialization.
+6. Bad reference to objects.
+7. Use of = in place of ==operator.
+8. An attempt to access a nonexisting file(FileNotFoundException).
+
+II. Run-time Error:
+ Sometimes a program may compile successfully creating the .class file but may not run properly.
+Such programs may produce wrong results due to wrong logic. 
+1. Dividing by zero(ArithmeticException).
+2. Accessing an element that is out of bounds of an array (ArrayIndexOutOfBoundsException).
+3. Trying to store a value an array of an incompatible class or type(ArrayStoreException).
+4. Passing a parameter that is not a valid range or value for a method.
+5. Converting invalid string to a number.
+
+III. Logical errors:
+1. age>120
+2. Average>100
+
+---------------------------------------------------------------------------------------------------
+
+// exception handling [EXAMPLE 1]                                                                                                                                     
+
+import java.util.Scanner;
+class Main {
+public static void main(String args[]){
+Scanner sc= new Scanner(System.in);
+System.out.print("Enter No: ");
+int a=sc.nextInt();
+try{
+int c=a/0;
+System.out.println("Ans:"+ c);
+}
+catch(Exception ex)
+{
+System.out.println(ex.getMessage());
+int c=a/2;
+System.out.println("Ans2:"+c);
+}
+System.out.println("Hello....");
+   }
+}
+output:
+Enter No: 7
+/ by zero
+Ans2:3
+Hello....
+---------------------------------------------------------------------------------------------------
+//EXAMPLE 2
+
+import java.util.Scanner;
+class Main {
+public static void main(String args[]){
+int invalid=0,valid=0,num;
+for(int i=0;i<args.length;i++){
+  try{
+    num=Integer.parseInt(args[i]);
+    valid++;
+  }
+  catch(Exception ex)
+  {
+    invalid++;
+    continue;
+  }
+}
+System.out.println("Valid Numbers: "+ valid);
+System.out.println("Invalid Numbers: "+ invalid);
+   }
+}
+
+OUTPUT:
+Valid Numbers: 0
+Invalid Numbers: 0
+------------------------------------------------------------------------------------------------------
+
+//MULTI CATCH
+
+import java.util.Scanner;
+class Main {
+public static void main(String args[]){
+
+  try{
+    int arr[] ={10,5};
+    int b=5;
+    int c= arr[0]/(arr[2]-b);
+    System.out.println("c is: "+ c);
+  }
+  catch(ArrayIndexOutOfBoundsException ex)
+  {
+    System.out.println("indexxxx Error");
+  }
+  catch(ArithmeticException ex)
+  {
+    System.out.println("Divide by zeroooo error");
+  }
+}
+}
+
+OUTPUT:
+indexxxx Error
+-------------------------------------------------------------------------------------------------------
+
+//
+finally block
+
+import java.util.Scanner;
+class Main {
+public static void main(String args[]){
+
+  try{
+    int a =10;
+    int b=5;
+    int c= a/b;
+    System.out.println("c is: "+ c);
+  }
+  catch(ArithmeticException ex)
+  {
+    System.out.println("Divided by zerooooooo error");
+  }
+  finally
+  {
+    System.out.println("After catch block");
+  }
+}
+}
+
+output:
+
+c is: 2
+After catch block
+---------------------------------------------------------------------------------------------------------
+import java.util.Scanner;
+public class Main {
+static int meth(){
+  try{
+    return 1;
+  }
+  catch(Exception ex)
+  {
+    return 2;
+  }
+  finally
+  {
+   return 3;
+  }
+}
+public static void maibn(String args[]){
+  int ans= meth();
+  System.out.println(ans);  
+}
+}
+
+output:
+3
+--------------------------------------------------------------------------------------------------------
+
+//age check
+
+import java.util.Scanner;
+public class Main {
+  public static void main (String[] args) {
+  try {
+      int age=25;
+      if(age>=120){
+        throw new Exception ("Invalid Ageeee");
+      }else{
+        System.out.println("valid age");
+      }
+}
+catch(Exception ex)
+{
+  System.out.println(ex.getMessage());
+}
+}
+}
+ output:
+
+valid age
+-------------------------------------------------------------------------------------------------------
+
+//example of user defined exception
+
+import java.util.Scanner;
+public class Main{
+  public static void main(String args[]){
+    char c='A';
+    System.out.println(c-'0');
+    c='a';
+    System.out.println(c-'0');
+    c='1';
+    System.out.println(c-'0');
+    c='A';
+    System.out.println(c-'B');
+    c='a';
+    System.out.println(c-'c');
+  }
+}
+
+output:
+17
+49
+1
+-1
+-2
+-----------------------------------------------------------------------------------------------------
+
+//lc-
+
+Question:
+
+Given two non-negative integers num1 and num2 represented as strings, return the sum of num1 and num2, also represented as a string.
+
+You must not convert the input strings directly into integers.
+
+Example 1:
+Input: num1 = "11", num2 = "123"
+Output: "134"
+
+
+Example 2:
+Input: num1 = "456", num2 = "77"
+Output: "533"
+
+
+Example 3:
+Input: num1 = "0", num2 = "0"
+Output: "0"
+
+// program
+
+output:
+Example 1:
+Input: num1 = "11", num2 = "123"
+Output: "134"
+
+
+Example 2:
+Input: num1 = "456", num2 = "77"
+Output: "533"
+
+
+Example 3:
+Input: num1 = "0", num2 = "0"
+Output: "0"
+-------------------------------------------------------------------------------------------------
+// LC-67 ADD BINARY
+
+67. Add Binary
+Medium
+Topics
+premium lock icon
+Companies
+Given two binary strings a and b, return their sum as a binary string.
+
+ 
+
+Example 1:
+
+Input: a = "11", b = "1"
+Output: "100"
+Example 2:
+
+Input: a = "1010", b = "1011"
+Output: "10101"
+ 
+
+Constraints:
+
+1 <= a.length, b.length <= 104
+a and b consist only of '0' or '1' characters.
+Each string does not contain leading zeros except for the zero itself.
+
+//PROGRAM
+
+class Solution {
+    public String addBinary(String a, String b) {
+        int i=a.length()-1;
+int j=b.length()-1;
+int c=0;
+while(i>=0 || j>=0 || c>0){
+   int sum=c;
+if(i>=0)
+{
+sum+=a.charAt(i) -'0';
+i--;
+}
+if(j>=0)
+{
+sum+=a.charAt(j) -'0';
+j--;
+}
+sb.append(sum%2);
+c=sum/2;
+}
+return sb.reverse().toString();
+    }
+}
+OUTPUT:
+
+
+--------------------------------------------------------------------------------------------------------
+
