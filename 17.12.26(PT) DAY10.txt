@@ -1,0 +1,613 @@
+//LC-29 DIVIDE TWO INTEGER
+
+   class Solution {
+    public int divide(int A, int B) {
+        if (A == 1 << 31 && B == -1) return (1 << 31) - 1;
+        int a = Math.abs(A), b = Math.abs(B), res = 0, x = 0;
+        while (a - b >= 0) {
+            for (x = 0; a - (b << x << 1) >= 0; x++);
+            res += 1 << x;
+            a -= b << x;
+        }
+        return (A > 0) == (B > 0) ? res : -res;
+    }
+   }
+OUTPUT:
+
+Example 1:
+
+Input: dividend = 10, divisor = 3
+Output: 3
+Explanation: 10/3 = 3.33333.. which is truncated to 3.
+Example 2:
+
+Input: dividend = 7, divisor = -3
+Output: -2
+Explanation: 7/-3 = -2.33333.. which is truncated to -2.
+-------------------------------------------------------------------------------------------------------------------
+
+// example for abstracy class 
+
+import java.util.*;
+
+abstract class Emp{
+  void display()
+  {
+    System.out.println(" From Method");
+  }
+}
+class Manager extends Emp{
+
+}
+ public class Main{
+    public static void main(String[] args) {
+     Manager e= new Manager();
+     e.display();
+    }
+}
+output:
+ From Method
+-------------------------------------------------------------------------------------------------------------------
+
+// final class example
+
+import java.util.*;
+
+final class Emp{
+  void display()
+  {
+    System.out.println(" From Method");
+  }
+}
+class Manager {
+
+}
+ public class Main{
+    public static void main(String[] args) {
+     Emp e= new Emp();
+     e.display();
+    }
+}
+
+-------------------------------------------------------------------------------------------------------------------
+
+//
+
+import java.util.*;
+
+class Emp{
+  private static Emp e = new Emp(); // creating reference
+  public static Emp getReference() // Emp is a return type-it can return a object/regerence variable
+  {
+    return e;
+  }
+ public static void method(){
+    System.out.println("Method for Singleton");
+  }
+}
+ public class Main{
+    public static void main(String[] args) {
+     Emp e= Emp.getReference();
+     e.method();
+    }
+}
+
+output:
+Method for Singleton
+-------------------------------------------------------------------------------------------------------------------
+
+//
+
+import java.util.*;
+
+class Emp{
+  private static Emp e = new Emp(); // creating reference
+  public static Emp getReference() // Emp is a return type-it can return a object/regerence variable
+  {
+     System.out.println("Reference: "+ e);
+    return e;
+  }
+ public static void method(String dept){
+    System.out.println("Method for Singleton-Dept: "+ dept);
+  }
+}
+ public class Main{
+    public static void main(String[] args) {
+     Emp e= Emp.getReference();
+     e.method("Sales Dept");
+     Emp e1= Emp.getReference();
+     e1.method("purchased Dept");
+    }
+}
+
+output:
+Reference: Emp@1dbd16a6
+Method for Singleton-Dept: Sales Dept
+Reference: Emp@1dbd16a6
+Method for Singleton-Dept: purchased Dept
+-------------------------------------------------------------------------------------------------------------------
+// nested class
+
+import java.util.*;
+
+class Dept // nested class-dept -outer class
+{
+ private class stu  //inner class
+ { 
+  public void print(){
+    System.out.println("Student Details");
+  }
+}
+void display_stu()
+{
+  stu s= new stu();
+  s.print();
+}
+}
+ public class Main{
+    public static void main(String[] args) {
+    Dept d=new Dept();
+    d.display_stu();
+    }
+}
+output:
+Student Details
+-------------------------------------------------------------------------------------------------------------------
+// static class
+
+class Dept {
+    private static String msg = "Ststic msg";
+    private String msg1 = "Non Ststic and Ststic msg";
+    public static class Manager {
+        public void printMessage() {
+            System.out.println (msg+"from Manager");
+        }
+    }
+    public class Emp {
+        public void display() {
+            System.out.println (msg+"from Emp");
+            System.out.println (msg1+"from Emp");
+        }
+    }
+}
+ class Main {
+    public static void main (String args[]) {
+        Dept.Manager m = new Dept.Manager();
+        m.printMessage();
+        Dept d = new Dept();
+        Dept.Emp e = d.new Emp();
+        e.display();
+    }
+}
+
+output:
+Ststic msgfrom Manager
+Ststic msgfrom Emp
+Non Ststic and Ststic msgfrom Emp
+-------------------------------------------------------------------------------------------------------------------
+
+pakage zoho;
+
+public class Tech
+    {
+        public void display()
+        {
+        System.out.println("java lang");
+        System.out.println("phython lang");
+    }
+    }
+// cretate a folder name zoho and save this file  
+//within zoho folder named Tech.java
+import zoho.Tech;
+class Main 
+    {
+        public static void main(String args[])
+        {
+            Tech t=new Tech();
+            t.display();
+        }
+    }
+//save this file out of zoho folder names Main.java
+-------------------------------------------------------------------------------------------------------------------
+//
+
+import java.util.*;
+class A
+    {
+        int def1=100;
+        private int pri1=100;
+        protected int pro1=100;
+        public int pub1=100;
+        void displayA()
+        {
+            System.out.println("Default:"+def1);
+            System.out.println("Private:"+pri1);
+            System.out.println("Protected:"+pro1);
+            System.out.println("Public:"+pub1);
+        }
+    }
+class Main
+    {
+        public static void main(String args[])
+        {
+            A a=new A();
+            a.displayA();
+        }
+    }
+output:
+
+Default:100
+Private:100
+Protected:100
+Public:100
+-------------------------------------------------------------------------------------------------------------------
+
+import java.util.*;
+class A
+    {
+        int def1=100;
+        private int pri1=100;
+        protected int pro1=100;
+        public int pub1=100;
+        void displayA()
+        {
+            System.out.println("Default:"+def1);
+            System.out.println("Private:"+pri1);
+            System.out.println("Protected:"+pro1);
+            System.out.println("Public:"+pub1);
+        }
+    }
+    class B extends A{
+void displayB()
+{
+  System.out.println("Default:"+def1);
+ // System.out.println("Private:"+pri1);
+  System.out.println("Protected:"+pro1);
+  System.out.println("Public:"+pub1);
+    }
+    }
+    class C{
+         void displayC()
+         {
+          A obja=new A();
+          System.out.println("Default:"+obja.def1);
+         // System.out.println("Private:"+obja.pri1);//error
+          System.out.println("Protected:"+obja.pro1);
+          System.out.println("Public:"+obja.pub1);
+         }
+    }
+class Main
+    {
+        public static void main(String args[])
+        {
+          System.out.println("----------A Class---------");
+            A a=new A();
+            a.displayA();
+            System.out.println("----------B Class---------");
+            B b=new B();
+            b.displayB();
+            System.out.println("----------C Class---------");
+             C c=new C();
+            c.displayC();
+        }
+    }
+OUTPUT:
+
+----------A Class---------
+Default:100
+Private:100
+Protected:100
+Public:100
+----------B Class---------
+Default:100
+Protected:100
+Public:100
+----------C Class---------
+Default:100
+Protected:100
+Public:100
+-------------------------------------------------------------------------------------------------------------------
+
+import java.util.*;
+class A
+    {
+        int def1=100;
+        private int pri1=100;
+        protected int pro1=100;
+        public int pub1=100;
+        void displayA()
+        {
+            System.out.println("Default:"+def1);
+            System.out.println("Private:"+pri1);
+            System.out.println("Protected:"+pro1);
+            System.out.println("Public:"+pub1);
+        }
+    }
+    class B extends A{
+void displayB()
+{
+  System.out.println("Default:"+def1);
+ // System.out.println("Private:"+pri1);
+  System.out.println("Protected:"+pro1);
+  System.out.println("Public:"+pub1);
+    }
+    }
+    class C{
+         void displayC()
+         {
+          A obja=new A();
+          System.out.println("Default:"+obja.def1);
+         // System.out.println("Private:"+obja.pri1);//error
+          System.out.println("Protected:"+obja.pro1);
+          System.out.println("Public:"+obja.pub1);
+         }
+    }
+    class D extends C{
+      void displayE()//DIFFERRENT PACKAGES SUB Class
+      {
+        System.out.println("Default:"+ def2);
+ // System.out.println("Private:"+pri1);
+  //System.out.println("Protected:"+pro1);
+  System.out.println("Public:"+ pub2);
+      }
+    }
+     class F{
+         void displayF()
+         {
+          D objd=new D();
+          System.out.println("Default:"+objd.def2);
+         // System.out.println("Private:"+obja.pri1);//error
+          //System.out.println("Protected:"+obja.pro2);
+          //System.out.println("Public:"+obja.pub2);
+         }
+    }
+class Main
+    {
+        public static void main(String args[])
+        {
+          System.out.println("----------A Class---------");
+            A a=new A();
+            a.displayA();
+            System.out.println("----------B Class---------");
+            B b=new B();
+            b.displayB();
+            System.out.println("----------C Class---------");
+             C c=new C();
+            c.displayC();
+             System.out.println("----------E Class---------");
+             E e=new E();
+            e.displayE();
+            System.out.println("----------F Class---------");
+             F f=new F();
+            f.displayF();
+
+        }
+    }
+-------------------------------------------------------------------------------------------------------------------
+
+import java.util.*;
+
+class Student{
+     private String name;
+     private int age;
+     public String getName(){
+      return name;
+     }
+     public void setName(String name){
+      this.name=name;
+     }
+     public int getAge(){
+      return age;
+     }
+     public void setAge(int age){
+      this.age=age;
+     }
+}
+public class Main {
+    public static void main(String[] args) {
+      Student s=new Student();
+      s.setName("Rohit");
+      s.setAge(18);
+      System.out.println("Name is : "+s.getName());
+      System.out.println("Age is : "+s.getAge());
+    }
+}
+output:
+
+
+Name is : Rohit
+Age is : 18
+-------------------------------------------------------------------------------------------------------------------
+
+import java.util.*;
+class Student
+{
+private String name;
+private int age;
+public String getName() {
+return name;
+}
+public void setName(String name) {
+this.name = name;
+}
+public int getAge() {
+return age;
+}
+public void setAge(int age) {
+this.age = age;
+}
+}
+class Main 
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : ");
+int a=sc.nextInt();
+Student stu[]=new Student[a];
+sc.nextLine();
+for(int i=0;i<a;i++){
+System.out.print("\nEnter Name : ");
+String name=sc.nextLine();
+System.out.print("Enter Age : ");
+int age=sc.nextInt();
+sc.nextLine();
+stu[i]=new Student();
+stu[i].setName(name);
+stu[i].setAge(age);
+}
+for(int i=0;i<a;i++){
+System.out.println("Name is: " + stu[i].getName());
+System.out.println("Age is: " + stu[i].getAge());
+}
+}
+}
+
+OUTPUT:
+Enter No : 3
+
+Enter Name : dhanu
+Enter Age : 18
+
+Enter Name : dhachu
+Enter Age : 18
+
+Enter Name : vaishu
+Enter Age : 18
+Name is: dhanu
+Age is: 18
+Name is: dhachu
+Age is: 18
+Name is: vaishu
+Age is: 18
+-------------------------------------------------------------------------------------------------------------------
+LC-1352 product of the last k numbers
+
+class ProductOfNumbers {
+ArrayList<Integer> lst;
+    public ProductOfNumbers() {
+        lst=new ArrayList<>();
+        lst.add(1);
+    }
+    
+    public void add(int num) {
+        if(num==0)//for hidden test case
+        {
+            lst.clear();
+            lst.add(1);
+        }
+        else
+        {
+            int last=lst.get(lst.size()-1);
+            lst.add(last*num);
+        }
+    }
+    
+    public int getProduct(int k) {
+        int n =lst.size();
+        if(k>=n)
+        {
+            return 0;
+        }
+        return lst.get(n-1)/lst.get(n-k-1);
+    }
+}
+
+/**
+ * Your ProductOfNumbers object will be instantiated and called as such:
+ * ProductOfNumbers obj = new ProductOfNumbers();
+ * obj.add(num);
+ * int param_2 = obj.getProduct(k);
+ */
+
+output:
+Input
+["ProductOfNumbers","add","add","add","add","add","getProduct","getProduct","getProduct","add","getProduct"]
+[[],[3],[0],[2],[5],[4],[2],[3],[4],[8],[2]]
+
+Output
+[null,null,null,null,null,null,20,40,0,null,32]
+
+Explanation
+ProductOfNumbers productOfNumbers = new ProductOfNumbers();
+productOfNumbers.add(3);        // [3]
+productOfNumbers.add(0);        // [3,0]
+productOfNumbers.add(2);        // [3,0,2]
+productOfNumbers.add(5);        // [3,0,2,5]
+productOfNumbers.add(4);        // [3,0,2,5,4]
+productOfNumbers.getProduct(2); // return 20. The product of the last 2 numbers is 5 * 4 = 20
+productOfNumbers.getProduct(3); // return 40. The product of the last 3 numbers is 2 * 5 * 4 = 40
+productOfNumbers.getProduct(4); // return 0. The product of the last 4 numbers is 0 * 2 * 5 * 4 = 0
+productOfNumbers.add(8);        // [3,0,2,5,4,8]
+productOfNumbers.getProduct(2); // return 32. The product of the last 2 numbers is 4 * 8 = 32 
+------------------------------------------------------------------------------------------------------------------
+
+//LC 3959 CHECK GOOD INTEGER
+
+class Solution {
+    public boolean checkGoodInteger(int n) {
+        int digsum=0,sqsum=0;
+        while(n>0)
+        {
+            int dig=n%10;
+            digsum+=dig;
+            sqsum+=dig*dig;
+            n=n/10;
+        }
+        return sqsum-digsum>=50;
+    }
+output:
+
+Input:
+int n = 1000;
+
+
+Output: false
+
+Explanation:
+
+The digits of 1000 are 1, 0, 0, and 0.
+The digitSum is 1 + 0 + 0 + 0 = 1.
+The squareSum is 12 + 02 + 02 + 02 = 1.
+The squareSum - digitSum is 1 - 1 = 0. As 0 is not greater than or equal to 50, the output is false.
+-------------------------------------------------------------------------------------------------------------------
+// LC-13 ROMAN TO INTEGER
+
+class Solution {
+    public int romanToInt(String s) {
+        HashMap<Character,Integer> map=new HashMap<>();
+        map.put('I',1);
+        map.put('V',5);
+        map.put('X',10);
+        map.put('L',50);
+        map.put('C',100);
+        map.put('D',500);
+        map.put('M',1000);
+        int res=0;
+        for(int i=0;i<s.length();i++)
+        {
+            int curr=map.get(s.charAt(i));
+            if(i+1<s.length()&&curr<map.get(s.charAt(i+1))){
+                res=res-curr;
+            }
+            else{
+                res=res+curr;
+            }
+        }
+        return res;
+    }
+}
+
+output:
+Example 1:
+
+Input: s = "III"
+Output: 3
+Explanation: III = 3.
+Example 2:
+
+Input: s = "LVIII"
+Output: 58
+Explanation: L = 50, V= 5, III = 3.
+-------------------------------------------------------------------------------------------------------------------
+
