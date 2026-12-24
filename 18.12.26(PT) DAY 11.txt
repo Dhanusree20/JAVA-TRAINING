@@ -1,0 +1,434 @@
+// ROMAN TO INTEGER EXAMPLE
+
+import java.util.Scanner;
+ 
+public class RomanNumbers
+{   
+    public static void main(String[] args) 
+    {
+        String[] romanSymbols = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
+        int[] digi = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};         
+        Scanner sc = new Scanner(System.in);
+         
+        System.out.println("Enter The Number Between 1 and 3999");
+         
+        int No = sc.nextInt();
+        int CNo = No;
+        String roman = "";
+         
+        if (No >= 1 && No <= 3999)
+        {
+            for (int i = 0; i < 13; i++) 
+            {
+                while(No >= digi[i])
+                {
+                    No = No - digi[i];                     
+                    roman = roman + romanSymbols[i];
+                }
+            }
+             
+            System.out.println("Roman Equivalent Of "+CNo+" is : "+roman);
+        }
+        else
+        {
+            System.out.println("Invalid Number");
+        }
+    }
+}
+OUTPUT:
+
+Enter The Number Between 1 and 3999
+39
+Roman Equivalent Of 39 is : XXXIX
+-------------------------------------------------------------------------------------------------------------------
+
+//LC-6 ZIGZAG CONVERSION
+
+class Solution {
+    public String convert(String s, int numRows) {
+        if(numRows==1|| numRows>=s.length()) return s;
+        StringBuilder[] rows= new StringBuilder[numRows];
+        for(int i=0;i<numRows;i++)
+        rows[i] = new StringBuilder();
+
+        int cur=0;
+        int dir=1;
+        for(int i=0;i<s.length();i++)
+        {
+            rows[cur].append(s.charAt(i));
+            if(cur==0) dir=1;
+            else if (cur==numRows-1) dir=-1;
+            cur=cur+dir;
+        }
+        StringBuilder res = new StringBuilder();
+        for(int i=0;i<numRows;i++)res.append(rows[i]);
+        return res.toString();
+            }
+}
+
+output:
+
+Example 1:
+
+Input:
+String s = "PAYPALISHIRING";
+int numRows = 3;
+
+Output: "PAHNAPLSIIGYIR"
+Example 2:
+
+Input:
+String s = "PAYPALISHIRING";
+int numRows = 4;
+
+Output: "PINALSIGYAHRPI"
+Explanation:
+P     I    N
+A   L S  I G
+Y A   H R
+P     I
+----------------------------------------------------------------------------------------------------
+
+//LC-146 LRU cache
+
+class LRUCache {
+LinkedHashMap<Integer,Integer>map;
+int capacity;
+    public LRUCache(int capacity) {
+        this.capacity=capacity;
+        map=new LinkedHashMap<>(capacity,0.75f,true);
+    }
+    
+    public int get(int key) {
+        return map.getOrDefault(key,-1);
+    }
+    
+    public void put(int key, int value) {
+        map.put(key,value);
+        if(map.size()>capacity)
+        {
+            int k=map.keySet().iterator().next();
+            map.remove(k);
+        }
+    }
+}
+
+output:
+
+Example 1:
+
+Input
+["LRUCache", "put", "put", "get", "put", "get", "put", "get", "get", "get"]
+[[2], [1, 1], [2, 2], [1], [3, 3], [2], [4, 4], [1], [3], [4]]
+Output
+[null, null, null, 1, null, -1, null, -1, 3, 4]
+
+Explanation
+LRUCache lRUCache = new LRUCache(2);
+lRUCache.put(1, 1); // cache is {1=1}
+lRUCache.put(2, 2); // cache is {1=1, 2=2}
+lRUCache.get(1);    // return 1
+lRUCache.put(3, 3); // LRU key was 2, evicts key 2, cache is {1=1, 3=3}
+lRUCache.get(2);    // returns -1 (not found)
+lRUCache.put(4, 4); // LRU key was 1, evicts key 1, cache is {4=4, 3=3}
+lRUCache.get(1);    // return -1 (not found)
+lRUCache.get(3);    // return 3
+lRUCache.get(4);    // return 4
+----------------------------------------------------------------------------------------------------
+//LC- 1396. Design Underground System 
+
+class UndergroundSystem {
+    class Passenger
+    {
+        String station;
+        int time;
+        public Passenger(String station, int time)
+        {
+            this.station=station;
+            this.time=time;
+        }
+    }
+    class Route
+    {
+        int tot=0,cnt=0;
+    }
+    HashMap<Integer,Passenger>inMap;
+    HashMap<String,Route>outMap;
+    
+    public UndergroundSystem(){
+        inMap=new HashMap<>();
+        outMap=new HashMap<>();
+    }
+
+    public void checkIn(int id, String stationName,int t){
+        inMap.put(id,new Passenger(stationName,t));
+    }
+
+    public void checkOut(int id, String stationName, int t)
+    {
+        Passenger p=inMap.get(id);
+        String route=p.station+"-"+stationName;
+        int traveltime=t-p.time;
+        outMap.putIfAbsent(route,new Route());
+        Route r =outMap.get(route);
+        r.tot=r.tot+traveltime;
+        r.cnt++;
+        outMap.remove(id);
+    }
+    public double getAverageTime(String startStation , String endStation)
+    {
+        String route = startStation+"-"+endStation;
+        Route r=outMap.get(route);
+        return(double) r.tot/r.cnt;
+    }
+}
+
+output:
+
+Example 1:
+
+Input
+["UndergroundSystem","checkIn","checkIn","checkIn","checkOut","checkOut","checkOut","getAverageTime","getAverageTime","checkIn","getAverageTime","checkOut","getAverageTime"]
+[[],[45,"Leyton",3],[32,"Paradise",8],[27,"Leyton",10],[45,"Waterloo",15],[27,"Waterloo",20],[32,"Cambridge",22],["Paradise","Cambridge"],["Leyton","Waterloo"],[10,"Leyton",24],["Leyton","Waterloo"],[10,"Waterloo",38],["Leyton","Waterloo"]]
+
+Output
+[null,null,null,null,null,null,null,14.00000,11.00000,null,11.00000,null,12.00000]
+-------------------------------------------------------------------------------------------------------------------
+
+//LC-26. Remove Duplicates from Sorted Array
+
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        if(nums.length==0) return 0; // Hidden test
+        int k=1;
+        for(int i=1;i<nums.length;i++)
+        {
+            if(nums[i]!=nums[i-1])
+            nums[k++]=nums[i];
+        }
+        return k;
+    }
+}
+OUTPUT:
+Example 1:
+
+Input:
+int[] nums = new int[]{1, 1, 2};
+
+Output: 2, nums = [1,2,_]
+Explanation: Your function should return k = 2, with the first two elements of nums being 1 and 2 respectively.
+It does not matter what you leave beyond the returned k (hence they are underscores).
+-------------------------------------------------------------------------------------------------------------------
+
+//LC 27. Remove Element
+
+class Solution {
+    public int removeElement(int[] nums, int val) {
+        int k=0;
+        for(int i=0;i<nums.length;i++)
+        {
+            if(nums[i]!=val)
+            {
+                nums[k]=nums[i];
+                k++;
+            }
+        }
+        return k;
+    }
+}
+output;
+
+Example 1:
+
+Input:
+int[] nums = new int[]{3, 2, 2, 3};
+int val = 3;
+
+Output: 2, nums = [2,2,_,_]
+Explanation: Your function should return k = 2, with the first two elements of nums being 2.
+It does not matter what you leave beyond the returned k (hence they are underscores).
+-------------------------------------------------------------------------------------------------------------------
+//LC -28. Find the Index of the First Occurrence in a String
+
+class Solution {
+    public int strStr(String haystack, String needle) {
+        for(int i=0;i<haystack.length()-needle.length();i++)
+        {
+            int j=0;
+            while (j<needle.length() && haystack.charAt(i+j)==needle.charAt(j))
+            {
+                j++;
+            }
+            if(j==needle.length())
+            return i;
+        }
+        return -1;
+    }
+}
+
+output:
+Example 1:
+
+Input:
+String haystack = "sadbutsad";
+String needle = "sad";
+
+Output: 0
+Explanation: "sad" occurs at index 0 and 6.
+The first occurrence is at index 0, so we return 0.
+------------------------------------------------------------------------------------------------------------
+// LC- 15. 3Sum
+
+class Solution {
+    public List<List<Integer>> threeSum(int[] nums) {
+        List<List<Integer>> res=new ArrayList<>();
+        Arrays.sort(nums);
+        for(int i=0;i<nums.length-2;i++){
+        if(i>0 && nums[i-1]==nums[i])
+        continue;
+        int L=i+1,R=nums.length-1;
+        while(L<R){
+            int sum= nums[i]+nums[L]+nums[R];
+            if(sum==0){
+                res.add(Arrays.asList(nums[i],nums[L],nums[R]));
+                L++;
+                R--;
+                while (L<R && nums[L]==nums[L-1])
+                L++;
+                while (L<R && nums[R]==nums[R+1])
+                R--;
+            }
+            else if(sum<0)
+            L++;
+            else
+            R--;
+        }
+    }
+    return res;
+}
+}
+
+OUTPUT:
+
+Example 1:
+
+Input:
+int[] nums = new int[]{-1, 0, 1, 2, -1, -4};
+
+Output: [[-1,-1,2],[-1,0,1]]
+Explanation: 
+nums[0] + nums[1] + nums[2] = (-1) + 0 + 1 = 0.
+nums[1] + nums[2] + nums[4] = 0 + 1 + (-1) = 0.
+nums[0] + nums[3] + nums[4] = (-1) + 2 + (-1) = 0.
+The distinct triplets are [-1,0,1] and [-1,-1,2].
+Notice that the order of the output and the order of the triplets does not matter.
+-------------------------------------------------------------------------------------------------------------------
+
+// Single Inheritance
+class Emp
+{
+public void displayEmp()
+{
+System.out.println("From Emp");
+}
+}
+class Manager extends Emp
+{
+public void displayMan()
+{
+System.out.println("From Manager");
+}
+}
+class Main
+{
+public static void main(String args[])
+{
+Manager m=new Manager();
+m.displayEmp();
+m.displayMan();
+}
+}
+-------------------------------------------------------------------------------------------------------------------
+
+// Multilevel Inheritance
+class Emp
+{
+public void displayEmp()
+{
+System.out.println("From Emp");
+}
+}
+class Manager extends Emp
+{
+public void displayMan()
+{
+System.out.println("From Manager");
+}
+}
+class Client extends Manager
+{
+public void displayClient()
+{
+System.out.println("Client Address");
+}
+}
+class Main
+{
+public static void main(String args[])
+{
+Client c=new Client();
+c.displayEmp();
+c.displayMan();
+c.displayClient();
+}
+}
+
+output:
+From Emp
+From Manager
+Client Address
+-------------------------------------------------------------------------------------------------------------------
+
+// Hierarichal Inheritance
+class Emp
+{
+public void displayEmp()
+{
+System.out.println("From Emp");
+}
+}
+class Manager extends Emp
+{
+public void displayMan()
+{
+System.out.println("From Manager");
+}
+}
+class Client extends Emp
+{
+public void displayClient()
+{
+System.out.println("Client Address");
+}
+}
+class Main
+{
+public static void main(String args[])
+{
+Client c=new Client();
+c.displayEmp();
+c.displayClient();
+
+Manager m=new Manager();
+m.displayEmp();
+m.displayMan();
+
+}
+}
+
+output:
+From Emp
+Client Address
+From Emp
+From Manager
+-------------------------------------------------------------------------------------------------------------------
